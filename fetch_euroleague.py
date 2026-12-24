@@ -13,7 +13,6 @@ def fetch_text(url):
         return resp.read().decode("utf-8")
 
 def get_standings():
-    # Try v1 XML standings endpoint (most reliable for full table)
     try:
         xml_text = fetch_text(f"https://api-live.euroleague.net/v1/standings?seasonCode={SEASON}")
         root = ET.fromstring(xml_text)
@@ -36,7 +35,6 @@ def get_standings():
     except Exception as e:
         print(f"v1 standings fallback failed: {e}")
 
-    # Fallback: try v2 standings endpoint with current round lookup
     rounds_data = json.loads(fetch_text(f"https://api-live.euroleague.net/v2/competitions/E/seasons/{SEASON}/rounds"))
     rounds = rounds_data.get("data", rounds_data if isinstance(rounds_data, list) else [])
     latest_round = max((r.get("round", 1) for r in rounds), default=1)
@@ -74,18 +72,21 @@ def get_next_five(team_code):
         except Exception:
             nice_date = date_str[:10]
         upcoming.append({
+            "sort_key": date_str,
             "round": f"R{g.get('round', '?')}",
             "date": nice_date,
             "opponent": f"{opp_name} ({venue_tag})"
         })
-    return upcoming[:5]
+    # Sort chronologically so the very next game comes first
+    upcoming.sort(key=lambda x: x["sort_key"])
+    return [{k: v for k, v in item.items() if k != "sort_key"} for item in upcoming[:5]]
 
 def main():
     payload = {
         "updated": "Updated " + datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC"),
         "standings": get_standings(),
         "olympiacos_next5": get_next_five("OLY"),
-        "panathinaikos_next5": get_next_five("PAO"),
+        "panathinaikos_next5": get_next_five("PAN"),
     }
     with open("data.json", "w", encoding="utf-8") as f:
         json.dump(payload, f, indent=2, ensure_ascii=False)
