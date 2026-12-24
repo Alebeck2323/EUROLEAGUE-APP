@@ -1,21 +1,48 @@
 import json
 import datetime
 import urllib.request
+import xml.etree.ElementTree as ET
 
 SEASON = "E2026"
-BASE_URL = "https://api-live.euroleague.net/v2/competitions/E/seasons"
+HEADERS = {"User-Agent": "Mozilla/5.0"}
 
-def fetch_json(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+def fetch_text(url):
+    print(f"Fetching: {url}")
+    req = urllib.request.Request(url, headers=HEADERS)
     with urllib.request.urlopen(req, timeout=20) as resp:
-        return json.loads(resp.read().decode("utf-8"))
+        return resp.read().decode("utf-8")
 
 def get_standings():
-    url = f"{BASE_URL}/{SEASON}/standings"
-    data = fetch_json(url)
-    standings = []
-    # API may return list or dict with 'standings'
+    # Try v1 XML standings endpoint (most reliable for full table)
+    try:
+        xml_text = fetch_text(f"https://api-live.euroleague.net/v1/standings?seasonCode={SEASON}")
+        root = ET.fromstring(xml_text)
+        standings = []
+        for idx, team in enumerate(root.findall(".//team"), start=1):
+            code = (team.findtext("code") or "").strip()
+            name = (team.findtext("name") or "Unknown").strip()
+            wins = int(team.findtext("wins") or 0)
+            losses = int(team.findtext("losses") or 0)
+            pos = int(team.findtext("ranking") or idx)
+            standings.append({
+                "pos": pos,
+                "team": name,
+                "code": code,
+                "w": wins,
+                "l": losses,
+            })
+        if standings:
+            return sorted(standings, key=lambda x: x["pos"])
+    except Exception as e:
+        print(f"v1 standings fallback failed: {e}")
+
+    # Fallback: try v2 standings endpoint with current round lookup
+    rounds_data = json.loads(fetch_text(f"https://api-live.euroleague.net/v2/competitions/E/seasons/{SEASON}/rounds"))
+    rounds = rounds_data.get("data", rounds_data if isinstance(rounds_data, list) else [])
+    latest_round = max((r.get("round", 1) for r in rounds), default=1)
+    data = json.loads(fetch_text(f"https://api-live.euroleague.net/v2/competitions/E/seasons/{SEASON}/rounds/{latest_round}/standings"))
     items = data if isinstance(data, list) else data.get("standings", data.get("data", []))
+    standings = []
     for row in items:
         club = row.get("club", {})
         standings.append({
@@ -28,10 +55,9 @@ def get_standings():
     return standings
 
 def get_next_five(team_code):
-    url = f"{BASE_URL}/{SEASON}/games?teamCode={team_code}"
-    data = fetch_json(url)
+    data = json.loads(fetch_text(f"https://api-live.euroleague.net/v2/competitions/E/seasons/{SEASON}/games?teamCode={team_code}"))
     games = data.get("data", data if isinstance(data, list) else [])
-    now = datetime.datetime.utcnow().isoformat()
+    now = datetime.datetime.now(datetime.timezone.utc).isoformat()
     upcoming = []
     for g in games:
         date_str = g.get("date", "")
@@ -56,7 +82,7 @@ def get_next_five(team_code):
 
 def main():
     payload = {
-        "updated": "Updated " + datetime.datetime.utcnow().strftime("%d %b %Y %H:%M UTC"),
+        "updated": "Updated " + datetime.datetime.now(datetime.timezone.utc).strftime("%d %b %Y %H:%M UTC"),
         "standings": get_standings(),
         "olympiacos_next5": get_next_five("OLY"),
         "panathinaikos_next5": get_next_five("PAO"),
