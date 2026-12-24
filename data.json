@@ -1,23 +1,173 @@
 {
-  "updated": "Round 19 (Initial)",
+  "updated": "Updated 24 Dec 2026 09:18 UTC",
   "standings": [
-    {"pos": 1, "team": "Olympiacos", "code": "OLY", "w": 15, "l": 4},
-    {"pos": 2, "team": "Fenerbahce", "code": "FBT", "w": 14, "l": 5},
-    {"pos": 3, "team": "Panathinaikos", "code": "PAO", "w": 13, "l": 6},
-    {"pos": 4, "team": "Valencia", "code": "VBC", "w": 13, "l": 6}
+    {
+      "pos": 1,
+      "team": "Olympiacos Piraeus",
+      "code": "OLY",
+      "w": 15,
+      "l": 4
+    },
+    {
+      "pos": 2,
+      "team": "Fenerbahce Tarfin Istanbul",
+      "code": "ULK",
+      "w": 14,
+      "l": 5
+    },
+    {
+      "pos": 3,
+      "team": "Panathinaikos AKTOR Athens",
+      "code": "PAN",
+      "w": 13,
+      "l": 6
+    },
+    {
+      "pos": 4,
+      "team": "Valencia Basket",
+      "code": "PAM",
+      "w": 13,
+      "l": 6
+    },
+    {
+      "pos": 5,
+      "team": "Dubai Basketball",
+      "code": "DUB",
+      "w": 13,
+      "l": 6
+    },
+    {
+      "pos": 6,
+      "team": "Crvena Zvezda Meridianbet Belgrade",
+      "code": "RED",
+      "w": 12,
+      "l": 7
+    },
+    {
+      "pos": 7,
+      "team": "Real Madrid",
+      "code": "MAD",
+      "w": 10,
+      "l": 9
+    },
+    {
+      "pos": 8,
+      "team": "Virtus Bologna",
+      "code": "VIR",
+      "w": 10,
+      "l": 9
+    },
+    {
+      "pos": 9,
+      "team": "Partizan Mozzart Bet Belgrade",
+      "code": "PAR",
+      "w": 10,
+      "l": 9
+    },
+    {
+      "pos": 10,
+      "team": "Zalgiris Kaunas",
+      "code": "ZAL",
+      "w": 10,
+      "l": 9
+    },
+    {
+      "pos": 11,
+      "team": "Paris Basketball",
+      "code": "PRS",
+      "w": 10,
+      "l": 9
+    },
+    {
+      "pos": 12,
+      "team": "Hapoel IBI Tel Aviv",
+      "code": "HTA",
+      "w": 9,
+      "l": 10
+    },
+    {
+      "pos": 13,
+      "team": "FC Barcelona",
+      "code": "BAR",
+      "w": 9,
+      "l": 10
+    },
+    {
+      "pos": 14,
+      "team": "Armani Olimpia Milan",
+      "code": "MIL",
+      "w": 9,
+      "l": 10
+    },
+    {
+      "pos": 15,
+      "team": "Anadolu Efes Istanbul",
+      "code": "IST",
+      "w": 7,
+      "l": 12
+    },
+    {
+      "pos": 16,
+      "team": "Kosner Baskonia Vitoria-Gasteiz",
+      "code": "BAS",
+      "w": 6,
+      "l": 13
+    },
+    {
+      "pos": 17,
+      "team": "Besiktas Fuzul Istanbul",
+      "code": "BES",
+      "w": 6,
+      "l": 13
+    },
+    {
+      "pos": 18,
+      "team": "Maccabi Rapyd Tel Aviv",
+      "code": "TEL",
+      "w": 5,
+      "l": 14
+    },
+    {
+      "pos": 19,
+      "team": "FC Bayern Munich",
+      "code": "MUN",
+      "w": 5,
+      "l": 14
+    },
+    {
+      "pos": 20,
+      "team": "LDLC ASVEL Villeurbanne",
+      "code": "ASV",
+      "w": 4,
+      "l": 15
+    }
   ],
   "olympiacos_next5": [
-    {"round": "R20", "date": "Wed 30 Dec", "opponent": "ASVEL (Away)"},
-    {"round": "R21", "date": "TBA", "opponent": "See EuroLeague.net"},
-    {"round": "R22", "date": "TBA", "opponent": "See EuroLeague.net"},
-    {"round": "R23", "date": "TBA", "opponent": "See EuroLeague.net"},
-    {"round": "R24", "date": "TBA", "opponent": "See EuroLeague.net"}
+    {
+      "round": "R38",
+      "date": "Fri 16 Apr",
+      "opponent": "Valencia Basket (Home)"
+    },
+    {
+      "round": "R37",
+      "date": "Fri 09 Apr",
+      "opponent": "Zalgiris Kaunas (Home)"
+    },
+    {
+      "round": "R36",
+      "date": "Tue 06 Apr",
+      "opponent": "Fenerbahce Tarfin Istanbul (Away)"
+    },
+    {
+      "round": "R35",
+      "date": "Wed 31 Mar",
+      "opponent": "Anadolu Efes Istanbul (Away)"
+    },
+    {
+      "round": "R34",
+      "date": "Fri 26 Mar",
+      "opponent": "Virtus Bologna (Home)"
+    }
   ],
-  "panathinaikos_next5": [
-    {"round": "R20", "date": "Tue 29 Dec", "opponent": "Fenerbahce (Away)"},
-    {"round": "R21", "date": "TBA", "opponent": "See EuroLeague.net"},
-    {"round": "R22", "date": "TBA", "opponent": "See EuroLeague.net"},
-    {"round": "R23", "date": "TBA", "opponent": "See EuroLeague.net"},
-    {"round": "R24", "date": "TBA", "opponent": "See EuroLeague.net"}
-  ]
+  "panathinaikos_next5": []
 }
