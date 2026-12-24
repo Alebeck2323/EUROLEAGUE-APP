@@ -1,5 +1,5 @@
 {
-  "updated": "Updated 24 Dec 2026 09:18 UTC",
+  "updated": "Updated 24 Dec 2026 09:26 UTC",
   "standings": [
     {
       "pos": 1,
@@ -144,30 +144,56 @@
   ],
   "olympiacos_next5": [
     {
-      "round": "R38",
-      "date": "Fri 16 Apr",
-      "opponent": "Valencia Basket (Home)"
+      "round": "R20",
+      "date": "Wed 30 Dec",
+      "opponent": "LDLC ASVEL Villeurbanne (Away)"
     },
     {
-      "round": "R37",
-      "date": "Fri 09 Apr",
-      "opponent": "Zalgiris Kaunas (Home)"
+      "round": "R21",
+      "date": "Thu 07 Jan",
+      "opponent": "Real Madrid (Away)"
     },
     {
-      "round": "R36",
-      "date": "Tue 06 Apr",
+      "round": "R22",
+      "date": "Wed 13 Jan",
+      "opponent": "Kosner Baskonia Vitoria-Gasteiz (Home)"
+    },
+    {
+      "round": "R24",
+      "date": "Thu 21 Jan",
+      "opponent": "Partizan Mozzart Bet Belgrade (Away)"
+    },
+    {
+      "round": "R23",
+      "date": "Tue 26 Jan",
+      "opponent": "Paris Basketball (Home)"
+    }
+  ],
+  "panathinaikos_next5": [
+    {
+      "round": "R20",
+      "date": "Tue 29 Dec",
       "opponent": "Fenerbahce Tarfin Istanbul (Away)"
     },
     {
-      "round": "R35",
-      "date": "Wed 31 Mar",
-      "opponent": "Anadolu Efes Istanbul (Away)"
+      "round": "R21",
+      "date": "Thu 07 Jan",
+      "opponent": "Maccabi Rapyd Tel Aviv (Away)"
     },
     {
-      "round": "R34",
-      "date": "Fri 26 Mar",
-      "opponent": "Virtus Bologna (Home)"
+      "round": "R22",
+      "date": "Tue 12 Jan",
+      "opponent": "Valencia Basket (Home)"
+    },
+    {
+      "round": "R23",
+      "date": "Thu 14 Jan",
+      "opponent": "FC Bayern Munich (Home)"
+    },
+    {
+      "round": "R24",
+      "date": "Thu 21 Jan",
+      "opponent": "Hapoel IBI Tel Aviv (Away)"
     }
-  ],
-  "panathinaikos_next5": []
+  ]
 }
