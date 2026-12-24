@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EuroLeague Tracker</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <style>
+    :root { --bg: #0b0f19; --card: #151c2c; --text: #f3f4f6; --muted: #9ca3af; --oly: #dc2626; --pao: #16a34a; }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    h1 { font-size: 20px; margin: 0; }
+    .badge { font-size: 12px; color: var(--muted); background: var(--card); padding: 4px 10px; border-radius: 99px; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 18px; }
+    @media (min-width: 700px) { .grid { grid-template-columns: 1fr 1fr; } }
+    .card { background: var(--card); border-radius: 14px; padding: 14px; border-top: 3px solid transparent; }
+    .card.oly { border-top-color: var(--oly); }
+    .card.pao { border-top-color: var(--pao); }
+    .card h2 { margin: 0 0 10px; font-size: 16px; }
+    .game { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #232d42; font-size: 14px; }
+    .game:last-child { border-bottom: none; }
+    .round { font-weight: 700; color: var(--muted); margin-right: 8px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { padding: 8px 6px; text-align: left; border-bottom: 1px solid #232d42; }
+    th { color: var(--muted); font-size: 12px; }
+    tr.oly-row { background: rgba(220, 38, 38, 0.14); }
+    tr.pao-row { background: rgba(22, 163, 74, 0.14); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>EuroLeague 2026–27</h1>
+    <span class="badge" id="updated">Loading…</span>
+  </header>
+
+  <div class="grid">
+    <div class="card oly">
+      <h2>Olympiacos — Next 5</h2>
+      <div id="oly-games"></div>
+    </div>
+    <div class="card pao">
+      <h2>Panathinaikos — Next 5</h2>
+      <div id="pao-games"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Standings</h2>
+    <table>
+      <thead><tr><th>#</th><th>Team</th><th>W</th><th>L</th><th>Win %</th></tr></thead>
+      <tbody id="standings-body"></tbody>
+    </table>
+  </div>
+
+  <script>
+    fetch('data.json?t=' + Date.now())
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById('updated').textContent = data.updated;
+        const renderGames = (id, games) => {
+          document.getElementById(id).innerHTML = games.map(g =>
+            `<div class="game"><span><span class="round">${g.round}</span>${g.opponent}</span><span style="color:#9ca3af">${g.date}</span></div>`
+          ).join('');
+        };
+        renderGames('oly-games', data.olympiacos_next5);
+        renderGames('pao-games', data.panathinaikos_next5);
+
+        document.getElementById('standings-body').innerHTML = data.standings.map(t => {
+          const total = t.w + t.l || 1;
+          const pct = ((t.w / total) * 100).toFixed(1) + '%';
+          const cls = t.code === 'OLY' ? 'oly-row' : (t.code === 'PAO' ? 'pao-row' : '');
+          return `<tr class="${cls}"><td>${t.pos}</td><td><b>${t.team}</b></td><td>${t.w}</td><td>${t.l}</td><td>${pct}</td></tr>`;
+        }).join('');
+      });
+  </script>
+</body>
+</html>
