@@ -1,0 +1,23 @@
+{
+  "updated": "Round 19 (Initial)",
+  "standings": [
+    {"pos": 1, "team": "Olympiacos", "code": "OLY", "w": 15, "l": 4},
+    {"pos": 2, "team": "Fenerbahce", "code": "FBT", "w": 14, "l": 5},
+    {"pos": 3, "team": "Panathinaikos", "code": "PAO", "w": 13, "l": 6},
+    {"pos": 4, "team": "Valencia", "code": "VBC", "w": 13, "l": 6}
+  ],
+  "olympiacos_next5": [
+    {"round": "R20", "date": "Wed 30 Dec", "opponent": "ASVEL (Away)"},
+    {"round": "R21", "date": "TBA", "opponent": "See EuroLeague.net"},
+    {"round": "R22", "date": "TBA", "opponent": "See EuroLeague.net"},
+    {"round": "R23", "date": "TBA", "opponent": "See EuroLeague.net"},
+    {"round": "R24", "date": "TBA", "opponent": "See EuroLeague.net"}
+  ],
+  "panathinaikos_next5": [
+    {"round": "R20", "date": "Tue 29 Dec", "opponent": "Fenerbahce (Away)"},
+    {"round": "R21", "date": "TBA", "opponent": "See EuroLeague.net"},
+    {"round": "R22", "date": "TBA", "opponent": "See EuroLeague.net"},
+    {"round": "R23", "date": "TBA", "opponent": "See EuroLeague.net"},
+    {"round": "R24", "date": "TBA", "opponent": "See EuroLeague.net"}
+  ]
+}
