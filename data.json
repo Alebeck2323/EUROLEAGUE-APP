@@ -1,11 +1,11 @@
 {
-  "updated": "Updated 29 Dec 2026 23:21 UTC",
+  "updated": "Updated 30 Dec 2026 23:23 UTC",
   "standings": [
     {
       "pos": 1,
       "team": "Olympiacos Piraeus",
       "code": "OLY",
-      "w": 15,
+      "w": 16,
       "l": 4
     },
     {
@@ -40,7 +40,7 @@
       "pos": 6,
       "team": "Crvena Zvezda Meridianbet Belgrade",
       "code": "RED",
-      "w": 12,
+      "w": 13,
       "l": 7
     },
     {
@@ -52,29 +52,29 @@
     },
     {
       "pos": 8,
-      "team": "Virtus Bologna",
-      "code": "VIR",
-      "w": 10,
-      "l": 9
-    },
-    {
-      "pos": 9,
-      "team": "Paris Basketball",
-      "code": "PRS",
-      "w": 10,
-      "l": 9
-    },
-    {
-      "pos": 10,
       "team": "Real Madrid",
       "code": "MAD",
       "w": 10,
       "l": 10
     },
     {
-      "pos": 11,
+      "pos": 9,
       "team": "Hapoel IBI Tel Aviv",
       "code": "HTA",
+      "w": 10,
+      "l": 10
+    },
+    {
+      "pos": 10,
+      "team": "Armani Olimpia Milan",
+      "code": "MIL",
+      "w": 10,
+      "l": 10
+    },
+    {
+      "pos": 11,
+      "team": "Virtus Bologna",
+      "code": "VIR",
       "w": 10,
       "l": 10
     },
@@ -87,30 +87,30 @@
     },
     {
       "pos": 13,
-      "team": "FC Barcelona",
-      "code": "BAR",
-      "w": 9,
+      "team": "Paris Basketball",
+      "code": "PRS",
+      "w": 10,
       "l": 10
     },
     {
       "pos": 14,
-      "team": "Armani Olimpia Milan",
-      "code": "MIL",
+      "team": "FC Barcelona",
+      "code": "BAR",
       "w": 9,
-      "l": 10
+      "l": 11
     },
     {
       "pos": 15,
       "team": "Anadolu Efes Istanbul",
       "code": "IST",
-      "w": 7,
+      "w": 8,
       "l": 12
     },
     {
       "pos": 16,
       "team": "Besiktas Fuzul Istanbul",
       "code": "BES",
-      "w": 6,
+      "w": 7,
       "l": 13
     },
     {
@@ -122,15 +122,15 @@
     },
     {
       "pos": 18,
-      "team": "FC Bayern Munich",
-      "code": "MUN",
+      "team": "Maccabi Rapyd Tel Aviv",
+      "code": "TEL",
       "w": 5,
-      "l": 14
+      "l": 15
     },
     {
       "pos": 19,
-      "team": "Maccabi Rapyd Tel Aviv",
-      "code": "TEL",
+      "team": "FC Bayern Munich",
+      "code": "MUN",
       "w": 5,
       "l": 15
     },
@@ -139,15 +139,10 @@
       "team": "LDLC ASVEL Villeurbanne",
       "code": "ASV",
       "w": 4,
-      "l": 15
+      "l": 16
     }
   ],
   "olympiacos_next5": [
-    {
-      "round": "R20",
-      "date": "Wed 30 Dec",
-      "opponent": "LDLC ASVEL Villeurbanne (Away)"
-    },
     {
       "round": "R21",
       "date": "Thu 07 Jan",
@@ -167,6 +162,11 @@
       "round": "R23",
       "date": "Tue 26 Jan",
       "opponent": "Paris Basketball (Home)"
+    },
+    {
+      "round": "R25",
+      "date": "Thu 28 Jan",
+      "opponent": "Maccabi Rapyd Tel Aviv (Home)"
     }
   ],
   "panathinaikos_next5": [
